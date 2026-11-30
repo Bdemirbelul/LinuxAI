@@ -31,8 +31,13 @@ checkpoints/
 *.bin
 *.onnx
 
-# Nested checkout of tldr-pages. The pages themselves are tracked.
+# Nested checkout of tldr-pages. The pages, LICENSE.md, and README.md are tracked.
 data/sources/tldr/.git/
+data/sources/tldr/*
+!data/sources/tldr/LICENSE.md
+!data/sources/tldr/README.md
+!data/sources/tldr/pages/
+!data/sources/tldr/pages/**
 
 # NL2Bash repository code is GPL-3. The MIT grant covers data/bash only,
 # and this tree does not include the GPL license text for those scripts.
