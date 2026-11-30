@@ -1,0 +1,9 @@
+# LinuxAI sprint 1
+# Use the existing .venv. Torch is already installed as the CUDA 12.8 build
+# (torch==2.11.0+cu128). Do not replace it with a CPU wheel.
+numpy==2.5.5
+pytest==9.2.0
+PyYAML==6.0.4
+tokenizers==0.23.3
+tqdm==4.70.1
+# torch==2.11.0+cu128  # already installed in .venv; index is the PyTorch CUDA wheel

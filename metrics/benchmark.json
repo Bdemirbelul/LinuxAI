@@ -1,0 +1,103 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "vocab_size": 1949,
+  "parameters": 7872768,
+  "parameter_bytes": 31491072,
+  "weights_identical": true,
+  "cpu_weight_sha256": "fe446ba961c673bb9eb96a6ac598e5ea811b5149a532afa38d9a4dc56b473f4e",
+  "cuda_weight_sha256": "fe446ba961c673bb9eb96a6ac598e5ea811b5149a532afa38d9a4dc56b473f4e",
+  "batch_size": 8,
+  "source_length": 32,
+  "target_in_length": 31,
+  "dtype": "float32",
+  "cpu_threads": 24,
+  "cpu": {
+    "iterations": 8,
+    "latency_ms_mean": 126.96660002256976,
+    "latency_ms_median": 127.34285002807155,
+    "latency_ms_p95": 133.1736000138335,
+    "throughput_examples_per_sec": 63.0086967641719,
+    "throughput_tokens_per_sec": 3969.54789614283
+  },
+  "cuda": {
+    "iterations": 30,
+    "latency_ms_mean": 73.12206666683778,
+    "latency_ms_median": 74.06629997421987,
+    "latency_ms_p95": 80.03340003779158,
+    "throughput_examples_per_sec": 109.40609811330933,
+    "throughput_tokens_per_sec": 6892.584181138488
+  },
+  "max_abs_logit_diff": 1.1920928955078125e-06,
+  "cpu_working_set_before_bytes": 706351104,
+  "cpu_working_set_after_bytes": 710914048,
+  "cuda_peak_allocated_bytes": 196736512,
+  "cuda_peak_reserved_bytes": 211812352,
+  "host_to_device_seconds": 0.0003645999822765589,
+  "host_to_device_bytes": 4096,
+  "host_to_device_GBps": 0.011234229838478361,
+  "bulk_host_to_device_bytes": 33554432,
+  "bulk_host_to_device_seconds": 0.005725800001528114,
+  "bulk_host_to_device_GBps": 5.860217260652646,
+  "gpu_bf16_batch64_seq128": {
+    "iterations": 10,
+    "latency_ms_mean": 87.28906000615098,
+    "latency_ms_median": 88.07199998409487,
+    "latency_ms_p95": 97.23350004060194,
+    "throughput_examples_per_sec": 733.19611868303,
+    "throughput_tokens_per_sec": 186965.01026417266
+  },
+  "note": "Matched CPU and CUDA timings use the same fp32 weights and inputs. The bf16 batch-64 timing is GPU-only.",
+  "matmul": {
+    "square_1024": {
+      "cpu": {
+        "iterations": 5,
+        "latency_ms_mean": 18.112839991226792,
+        "latency_ms_median": 17.60429999558255,
+        "latency_ms_p95": 22.04650000203401,
+        "throughput_examples_per_sec": 55.20945365190461,
+        "throughput_tokens_per_sec": 57891308.07249953
+      },
+      "cuda": {
+        "iterations": 30,
+        "latency_ms_mean": 0.3326466675692548,
+        "latency_ms_median": 0.3090999962296337,
+        "latency_ms_p95": 0.4408999811857939,
+        "throughput_examples_per_sec": 3006.1927489227187,
+        "throughput_tokens_per_sec": 3152221567.8943887
+      }
+    },
+    "ffn_64x128x256_256x1024": {
+      "cpu": {
+        "iterations": 5,
+        "latency_ms_mean": 33.79052000818774,
+        "latency_ms_median": 32.24740002769977,
+        "latency_ms_p95": 37.804000021424145,
+        "throughput_examples_per_sec": 29.59409916620671,
+        "throughput_tokens_per_sec": 62063324.254608735
+      },
+      "cuda": {
+        "iterations": 30,
+        "latency_ms_mean": 0.42971333605237305,
+        "latency_ms_median": 0.4008500254712999,
+        "latency_ms_p95": 0.521400012075901,
+        "throughput_examples_per_sec": 2327.1328025019006,
+        "throughput_tokens_per_sec": 4880351211.032466
+      }
+    }
+  },
+  "idle_run_before_training": {
+    "when": "before the 30-epoch training job",
+    "cpu_latency_ms_mean": 20.36461250827415,
+    "cuda_latency_ms_mean": 11.64944333722815,
+    "cuda_latency_ms_median": 11.02020003600046,
+    "max_abs_logit_diff": 1.1920928955078125e-06,
+    "bf16_batch64_seq128_latency_ms_mean": 23.803170007886365,
+    "bf16_batch64_examples_per_sec": 2688.7175102642127,
+    "bulk_host_to_device_seconds": 0.004072399984579533,
+    "bulk_host_to_device_GBps": 8.239473560322297,
+    "host_to_device_seconds": 0.0002654999843798578,
+    "cpu_working_set_bytes": null,
+    "note": "Working set read failed in this run. Top-level timings are a later rerun after training."
+  }
+}

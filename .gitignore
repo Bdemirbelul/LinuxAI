@@ -1,0 +1,43 @@
+# Virtual environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+
+# Temporary and editor files
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Credentials and environment secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Trained weights stay on disk. They are not part of regular Git history.
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+
+# Nested checkout of tldr-pages. The pages themselves are tracked.
+data/sources/tldr/.git/
+
+# NL2Bash repository code is GPL-3. The MIT grant covers data/bash only,
+# and this tree does not include the GPL license text for those scripts.
+data/sources/nl2bash/filter_data.py
+data/sources/nl2bash/split_data.py
+
+# The sed manual is GFDL and points at COPYING.DOC, which is not in this tree.
+data/sources/sed/

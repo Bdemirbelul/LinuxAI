@@ -1,0 +1,47 @@
+{
+  "stop_reason": "max_epochs",
+  "epochs_completed": 2,
+  "best_val_loss": 4.7327246612561975,
+  "global_step": 32,
+  "batch_size": 64,
+  "probe_peak_gb": 1.9949522018432617,
+  "bf16": true,
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "parameters": 7872768,
+  "vocab_size": 1949,
+  "seed": 42,
+  "lr": 0.0003,
+  "wall_seconds": 1.5922272999887355,
+  "checkpoint_dir": "checkpoints\\smoke",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.376962336098275,
+      "train_token_accuracy": 0.1127792580446813,
+      "val_loss": 5.621473905446712,
+      "val_token_accuracy": 0.10077519379844961,
+      "train_tokens_per_sec": 21114.121524471648,
+      "gpu_peak_gb": 0.8076934814453125,
+      "epoch_seconds": 1.0218390999361873,
+      "best_val_loss": 5.621473905446712,
+      "patience_counter": 0,
+      "global_step": 16,
+      "improved": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.076917243775933,
+      "train_token_accuracy": 0.13378766140602583,
+      "val_loss": 4.7327246612561975,
+      "val_token_accuracy": 0.1744186046511628,
+      "train_tokens_per_sec": 16939.738503413373,
+      "gpu_peak_gb": 0.8438892364501953,
+      "epoch_seconds": 1.2530527000199072,
+      "best_val_loss": 4.7327246612561975,
+      "patience_counter": 0,
+      "global_step": 32,
+      "improved": true
+    }
+  ],
+  "torch": "2.11.0+cu128"
+}

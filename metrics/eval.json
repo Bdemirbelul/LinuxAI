@@ -1,0 +1,139 @@
+{
+  "checkpoint": "checkpoints\\best.pt",
+  "checkpoint_epoch": 16,
+  "teacher_forced_loss": 1.5854580345241465,
+  "teacher_forced_token_accuracy": 0.7275139511981618,
+  "examples": 2000,
+  "exact_match": 0.1305,
+  "exact_match_count": 261,
+  "syntax_valid": 0.7085,
+  "syntax_valid_count": 1417,
+  "generation_token_accuracy": 0.47670447968514873,
+  "held_out_instruction_examples": 1000,
+  "held_out_instruction_exact_match": 0.0,
+  "familiar_instruction_examples": 1000,
+  "familiar_instruction_exact_match": 0.261,
+  "samples": [
+    {
+      "instruction": "Show me how to show the first 100 lines of the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "head -n 200 /tmp/names.txt",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": false,
+      "category": "head"
+    },
+    {
+      "instruction": "Please display the first 100 lines in the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "head -n 200 /tmp/names.txt",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": false,
+      "category": "head"
+    },
+    {
+      "instruction": "Turn this into a shell command: return the opening 100 lines of the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "find /backup/daily -type f -iname backup.tar -perm u+x -perm 644",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": true,
+      "category": "head"
+    },
+    {
+      "instruction": "Turn this into a shell command: keep just the first 100 lines from the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "find /backup/daily -type f -iname backup.tar -perm 644 -perm 644",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": true,
+      "category": "head"
+    },
+    {
+      "instruction": "Show me how to show the first 5 lines of the file /home/alice/notes.txt and write standard output to /tmp/linuxai-out/out-f4806394.txt.",
+      "target": "head -n 5 /home/alice/notes.txt > /tmp/linuxai-out/out-f4806394.txt",
+      "prediction": "head -n 5 /home/alice/notes.txt > /tmp/linuxai-out/out-150046e.txt 2>&1",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": false,
+      "category": "redirect_out"
+    },
+    {
+      "instruction": "Can you show the first 5 lines of the file /home/alice/notes.txt and write standard output to /tmp/linuxai-out/out-f4806394.txt?",
+      "target": "head -n 5 /home/alice/notes.txt > /tmp/linuxai-out/out-f4806394.txt",
+      "prediction": "head -n 5 /home/alice/notes.txt > /tmp/linuxai-out/out-150046e.txt",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": false,
+      "category": "redirect_out"
+    },
+    {
+      "instruction": "Give me a one-liner so I can show the first 5 lines of the file /home/alice/notes.txt and write standard output to /tmp/linuxai-out/out-f4806394.txt.",
+      "target": "head -n 5 /home/alice/notes.txt > /tmp/linuxai-out/out-f4806394.txt",
+      "prediction": "find /home/alice/bin -type f -iname backup.tar -perm 644 > /tmp/linuxai-out/both-2a77e77e.txt 2>&1",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": true,
+      "category": "redirect_out"
+    },
+    {
+      "instruction": "Turn this into a shell command: show the first 5 lines of the file /home/alice/notes.txt and write standard output to /tmp/linuxai-out/out-f4806394.txt.",
+      "target": "head -n 5 /home/alice/notes.txt > /tmp/linuxai-out/out-f4806394.txt",
+      "prediction": "find /home/bob/docs -type f -iname backup.tar -perm 755 > /tmp/linuxai-out/both-7761e77e.txt 2>&1",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": true,
+      "category": "redirect_out"
+    },
+    {
+      "instruction": "I want to display free and used memory in mebibytes using short flags and low and high memory.",
+      "target": "free -m -l",
+      "prediction": "free -m -w",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": false,
+      "category": "free"
+    },
+    {
+      "instruction": "I need to show memory usage in mebibytes using short flags and low and high memory.",
+      "target": "free -m -l",
+      "prediction": "free -m -w",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": false,
+      "category": "free"
+    },
+    {
+      "instruction": "Give me a one-liner so I can check how much memory is free in mebibytes using short flags and low and high memory.",
+      "target": "free -m -l",
+      "prediction": "grep -c -i -r 'failed|timeout' /backup/daily",
+      "exact_match": false,
+      "syntax_valid": true,
+      "syntax_reason": "ok",
+      "held_out_instruction": true,
+      "category": "free"
+    },
+    {
+      "instruction": "Could you produce the Linux command that will inspect system memory in mebibytes using short flags and low and high memory?",
+      "target": "free -m -l",
+      "prediction": "sort -b -r 1,20p -n data.csv | wc -w",
+      "exact_match": false,
+      "syntax_valid": false,
+      "syntax_reason": "bad sort file",
+      "held_out_instruction": true,
+      "category": "free"
+    }
+  ],
+  "executed": false
+}

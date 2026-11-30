@@ -1,0 +1,8 @@
+[project]
+name = "linuxai"
+version = "0.1.0"
+description = "Encoder-decoder Transformer that maps natural-language instructions to Linux commands."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
