@@ -1,0 +1,40 @@
+{
+  "steps": 12,
+  "native_losses": [
+    3.2091867923736572,
+    3.0050222873687744,
+    2.435739040374756,
+    2.4514565467834473,
+    2.444627046585083,
+    2.3607873916625977,
+    2.2877182960510254,
+    2.0879549980163574,
+    1.9364255666732788,
+    1.6444461345672607,
+    1.5904593467712402,
+    2.0722484588623047
+  ],
+  "reference_losses": [
+    3.2091867923736572,
+    3.0050225257873535,
+    2.435739517211914,
+    2.4514553546905518,
+    2.444624900817871,
+    2.360785484313965,
+    2.2877159118652344,
+    2.087944746017456,
+    1.9364407062530518,
+    1.6444494724273682,
+    1.5904755592346191,
+    2.072244167327881
+  ],
+  "native_loss_decreased": true,
+  "reference_loss_decreased": true,
+  "grads_finite": true,
+  "parameters_changed": true,
+  "checkpoint_recovery_max_abs": 0.0,
+  "dropout": 0.0,
+  "optimizer": "native AdamW",
+  "backward": "manual native kernels",
+  "notes": "Checkpoint restore replayed two AdamW steps from the saved moments. Activations still live in PyTorch storage."
+}

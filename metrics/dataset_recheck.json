@@ -1,0 +1,104 @@
+{
+  "counts": {
+    "train": 27374,
+    "val": 2000,
+    "nl2bash_dev": 339,
+    "nl2bash_test": 319,
+    "frozen_v0.1_test": 2000
+  },
+  "manifest_split_counts": {
+    "train": 27374,
+    "val": 2000,
+    "nl2bash_dev": 339,
+    "nl2bash_test": 319,
+    "frozen_v0.1_test": 2000
+  },
+  "count_match": true,
+  "train": {
+    "duplicate_pairs": 0,
+    "duplicate_instructions": 257,
+    "manually_verified": 0,
+    "verification": [
+      "automatic"
+    ],
+    "licenses": [
+      "CC-BY-4.0",
+      "MIT",
+      "project"
+    ],
+    "unique_commands": 9465,
+    "unique_groups": 9465
+  },
+  "val": {
+    "duplicate_pairs": 0,
+    "duplicate_instructions": 0,
+    "manually_verified": 0,
+    "verification": [
+      "automatic"
+    ],
+    "licenses": [
+      "project"
+    ],
+    "unique_commands": 500,
+    "unique_groups": 500
+  },
+  "nl2bash_dev": {
+    "duplicate_pairs": 0,
+    "duplicate_instructions": 25,
+    "manually_verified": 0,
+    "verification": [
+      "automatic"
+    ],
+    "licenses": [
+      "MIT"
+    ],
+    "unique_commands": 333,
+    "unique_groups": 333
+  },
+  "nl2bash_test": {
+    "duplicate_pairs": 0,
+    "duplicate_instructions": 20,
+    "manually_verified": 0,
+    "verification": [
+      "automatic"
+    ],
+    "licenses": [
+      "MIT"
+    ],
+    "unique_commands": 316,
+    "unique_groups": 316
+  },
+  "frozen_v0.1_test": {
+    "duplicate_pairs": 0,
+    "duplicate_instructions": 0,
+    "manually_verified": 0,
+    "verification": [
+      null
+    ],
+    "licenses": [
+      "None"
+    ],
+    "unique_commands": 500,
+    "unique_groups": 500
+  },
+  "overlaps": {
+    "instruction": {
+      "train_val": 0,
+      "train_frozen_test": 0,
+      "val_frozen_test": 0,
+      "train_nl2bash_test": 0
+    },
+    "command": {
+      "train_val": 0,
+      "train_frozen_test": 0,
+      "val_frozen_test": 0,
+      "train_nl2bash_test": 0
+    },
+    "group_id": {
+      "train_val": 0,
+      "train_frozen_test": 0,
+      "val_frozen_test": 0,
+      "train_nl2bash_test": 0
+    }
+  }
+}

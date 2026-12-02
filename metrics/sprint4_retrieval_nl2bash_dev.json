@@ -1,0 +1,15 @@
+{
+  "train": "data\\v2\\train.jsonl",
+  "split": "data\\v2\\nl2bash_dev.jsonl",
+  "train_rows": 27374,
+  "examples": 339,
+  "mean_best_token_jaccard": 0.5823864481915855,
+  "exact_match": 0.0,
+  "multi_reference_exact_match": 0.0,
+  "command_name_accuracy": 0.831858407079646,
+  "flag_set_accuracy": 0.25958702064896755,
+  "argument_sequence_accuracy": 0.05309734513274336,
+  "syntax_valid": 0.3215339233038348,
+  "query_commands_present_in_train": 0,
+  "executed": false
+}

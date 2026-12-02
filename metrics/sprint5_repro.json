@@ -1,0 +1,12 @@
+{
+  "worst_parameter": "decoder_layers.1.cross_attn.k_proj.bias",
+  "max_abs": 3.9208243833854795e-06,
+  "tolerance": 0.0001,
+  "within_tolerance": true,
+  "continuous_step": 4,
+  "resumed_step": 4,
+  "continuous_dropout_seed": 168,
+  "resumed_dropout_seed": 168,
+  "resumed_batches_completed": 4,
+  "dataset_sha256_matches": true
+}

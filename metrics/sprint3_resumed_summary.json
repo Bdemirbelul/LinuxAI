@@ -1,0 +1,49 @@
+{
+  "stop_reason": "max_epochs",
+  "epochs_completed": 2,
+  "best_val_loss": 7.31703519821167,
+  "global_step": 16,
+  "batch_size": 8,
+  "probe_peak_gb": null,
+  "bf16": false,
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "parameters": 208704,
+  "vocab_size": 1949,
+  "seed": 7,
+  "lr": 0.0003,
+  "native": true,
+  "accum_steps": 1,
+  "wall_seconds": 1.2942421999759972,
+  "checkpoint_dir": "checkpoints\\sprint3_resumed",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.415880424510069,
+      "train_token_accuracy": 0.06642066420664207,
+      "val_loss": 7.365191400051117,
+      "val_token_accuracy": 0.13541666666666666,
+      "train_tokens_per_sec": 931.9377651758191,
+      "gpu_peak_gb": 0.0909271240234375,
+      "epoch_seconds": 1.2791713000042364,
+      "best_val_loss": 7.365191400051117,
+      "patience_counter": 0,
+      "global_step": 8,
+      "improved": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 7.241939728550365,
+      "train_token_accuracy": 0.13284132841328414,
+      "val_loss": 7.31703519821167,
+      "val_token_accuracy": 0.13541666666666666,
+      "train_tokens_per_sec": 948.3661854783377,
+      "gpu_peak_gb": 0.0836343765258789,
+      "epoch_seconds": 1.2535973000340164,
+      "best_val_loss": 7.31703519821167,
+      "patience_counter": 0,
+      "global_step": 16,
+      "improved": true
+    }
+  ],
+  "torch": "2.11.0+cu128"
+}

@@ -1,0 +1,63 @@
+{
+  "checkpoint": "checkpoints\\sprint3_full\\best.pt",
+  "epoch": 2,
+  "global_step": 2000,
+  "dataset_sha256": "7e89d6aaf8c489de9fbcd8f6d0f360c9f3c5f20746377abd47228a82bdb98969",
+  "native": true,
+  "examples": 2000,
+  "test_loss": 2.0295402000477125,
+  "perplexity": 7.610587120056152,
+  "teacher_forced_token_accuracy": 0.5131578947368421,
+  "exact_match": 0.0,
+  "multi_reference_exact_match": 0.0,
+  "normalized_command_match": 0.0,
+  "command_name_accuracy": 0.246,
+  "flag_set_accuracy": 0.0285,
+  "argument_sequence_accuracy": 0.002,
+  "generation_token_accuracy": 0.12223636995022572,
+  "syntax_valid": 0.1885,
+  "held_out_instruction_exact_match": 0.0,
+  "familiar_instruction_exact_match": 0.0,
+  "loss_seconds": 13.90809799998533,
+  "generate_seconds": 210.86373410001397,
+  "generate_ms_per_example": 105.43186705000699,
+  "retrieval_nearest_instruction_exact_match": 0.0,
+  "retrieval_command_name_accuracy": 0.9835,
+  "test_commands_overlapping_train": 0,
+  "majority_command_exact_match": 0.0,
+  "majority_command": "awk -F , '{print $1}' /var/log/apache2/error.log",
+  "correct_samples": [],
+  "incorrect_samples": [
+    {
+      "instruction": "Show me how to show the first 100 lines of the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "ls -n -n /home/log",
+      "exact_match": false,
+      "syntax_valid": false,
+      "syntax_reason": "unknown flag -n",
+      "held_out_instruction": false,
+      "category": "head"
+    },
+    {
+      "instruction": "Please display the first 100 lines in the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "chmod -n 100 /home/app/log",
+      "exact_match": false,
+      "syntax_valid": false,
+      "syntax_reason": "unknown chmod option -n",
+      "held_out_instruction": false,
+      "category": "head"
+    },
+    {
+      "instruction": "Turn this into a shell command: return the opening 100 lines of the file /tmp/names.txt.",
+      "target": "head -n 100 /tmp/names.txt",
+      "prediction": "find /home/log -type f -name '*.log | grep -n -n -n /tmp//",
+      "exact_match": false,
+      "syntax_valid": false,
+      "syntax_reason": "quoting: No closing quotation",
+      "held_out_instruction": true,
+      "category": "head"
+    }
+  ],
+  "executed": false
+}

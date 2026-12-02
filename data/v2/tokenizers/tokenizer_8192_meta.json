@@ -1,0 +1,18 @@
+{
+  "trained_on": "train.jsonl",
+  "trained_on_sha256": "271e804d06384244411d2b49a128313887e217d1209994dd77d4234d9c0fda19",
+  "num_texts": 54748,
+  "vocab_size": 7008,
+  "requested_vocab_size": 8192,
+  "min_frequency": 2,
+  "special_tokens": {
+    "<pad>": 0,
+    "<bos>": 1,
+    "<eos>": 2,
+    "<unk>": 3
+  },
+  "longest_content_tokens": 74,
+  "texts_exceeding_max_len": 0,
+  "max_len": 128,
+  "pretrained_merges": false
+}

@@ -1,0 +1,289 @@
+{
+  "train": {
+    "rows": 27374,
+    "unique_instructions": 27117,
+    "unique_commands": 9464,
+    "sources": {
+      "nl2bash": 4597,
+      "tldr": 425,
+      "synthetic_v0.1": 16000,
+      "synthetic_v2": 6352
+    },
+    "compositions": {
+      "pipe": 7080,
+      "single": 17032,
+      "chain": 6,
+      "redirect": 2532,
+      "pipe_redirect": 724
+    },
+    "template_ids": 165,
+    "template_ids_also_in_train": 27374,
+    "template_ids_absent_from_train": 0,
+    "group_ids_also_in_train": 27374,
+    "mean_instruction_words": 19.021261050631985,
+    "mean_command_words": 6.618323957039527,
+    "max_command_words": 29,
+    "rows_with_pipe_or_redirect": 10739,
+    "rows_with_path": 22732,
+    "rows_with_number": 10838,
+    "rows_with_flag": 25639,
+    "top_commands": [
+      [
+        "find",
+        6625
+      ],
+      [
+        "grep",
+        3655
+      ],
+      [
+        "ls",
+        2488
+      ],
+      [
+        "ps",
+        2053
+      ],
+      [
+        "du",
+        1614
+      ],
+      [
+        "awk",
+        1432
+      ],
+      [
+        "head",
+        1421
+      ],
+      [
+        "sort",
+        1398
+      ],
+      [
+        "sed",
+        1273
+      ],
+      [
+        "df",
+        1059
+      ],
+      [
+        "chmod",
+        1058
+      ],
+      [
+        "tail",
+        1013
+      ]
+    ]
+  },
+  "val": {
+    "rows": 2000,
+    "unique_instructions": 2000,
+    "unique_commands": 500,
+    "sources": {
+      "synthetic_v0.1": 2000
+    },
+    "compositions": {
+      "redirect": 224,
+      "pipe": 528,
+      "single": 1184,
+      "pipe_redirect": 64
+    },
+    "template_ids": 46,
+    "template_ids_also_in_train": 2000,
+    "template_ids_absent_from_train": 0,
+    "group_ids_also_in_train": 0,
+    "mean_instruction_words": 20.5225,
+    "mean_command_words": 6.758,
+    "max_command_words": 18,
+    "rows_with_pipe_or_redirect": 836,
+    "rows_with_path": 1684,
+    "rows_with_number": 836,
+    "rows_with_flag": 1888,
+    "top_commands": [
+      [
+        "grep",
+        312
+      ],
+      [
+        "find",
+        280
+      ],
+      [
+        "ls",
+        204
+      ],
+      [
+        "ps",
+        184
+      ],
+      [
+        "du",
+        144
+      ],
+      [
+        "head",
+        128
+      ],
+      [
+        "awk",
+        128
+      ],
+      [
+        "sort",
+        116
+      ],
+      [
+        "sed",
+        116
+      ],
+      [
+        "chmod",
+        104
+      ],
+      [
+        "df",
+        88
+      ],
+      [
+        "tail",
+        88
+      ]
+    ]
+  },
+  "nl2bash_dev": {
+    "rows": 339,
+    "unique_instructions": 314,
+    "unique_commands": 333,
+    "sources": {
+      "nl2bash": 339
+    },
+    "compositions": {
+      "single": 254,
+      "pipe": 85
+    },
+    "template_ids": 1,
+    "template_ids_also_in_train": 339,
+    "template_ids_absent_from_train": 0,
+    "group_ids_also_in_train": 0,
+    "mean_instruction_words": 12.28023598820059,
+    "mean_command_words": 6.321533923303835,
+    "max_command_words": 24,
+    "rows_with_pipe_or_redirect": 94,
+    "rows_with_path": 210,
+    "rows_with_number": 80,
+    "rows_with_flag": 300,
+    "top_commands": [
+      [
+        "find",
+        218
+      ],
+      [
+        "echo",
+        12
+      ],
+      [
+        "grep",
+        11
+      ],
+      [
+        "cat",
+        8
+      ],
+      [
+        "mkdir",
+        6
+      ],
+      [
+        "ls",
+        6
+      ],
+      [
+        "date",
+        5
+      ],
+      [
+        "ln",
+        5
+      ],
+      [
+        "mv",
+        5
+      ],
+      [
+        "chmod",
+        4
+      ],
+      [
+        "od",
+        4
+      ],
+      [
+        "uname",
+        4
+      ]
+    ]
+  },
+  "shared_template_ids": [
+    "awk:awk",
+    "chmod:chmod",
+    "df:df",
+    "du:du",
+    "find:find",
+    "free:free",
+    "grep:grep",
+    "head:head",
+    "ls:ls",
+    "pipe:pipe3_du_sort_tail",
+    "pipe:pipe3_find_grep_head",
+    "pipe:pipe3_grep_awk_head",
+    "pipe:pipe3_grep_sed_head",
+    "pipe:pipe3_ls_grep_wc",
+    "pipe:pipe3_ps_awk_head",
+    "pipe:pipe3_ps_grep_head",
+    "pipe:pipe3_sort_head_wc",
+    "pipe:pipe3_tail_grep_wc",
+    "pipe:pipe_awk_sort",
+    "pipe:pipe_df_grep",
+    "pipe:pipe_du_sort",
+    "pipe:pipe_find_head",
+    "pipe:pipe_find_wc",
+    "pipe:pipe_grep_awk",
+    "pipe:pipe_grep_head",
+    "pipe:pipe_grep_sed",
+    "pipe:pipe_grep_wc",
+    "pipe:pipe_ls_awk",
+    "pipe:pipe_ls_grep",
+    "pipe:pipe_ls_head",
+    "pipe:pipe_ls_wc",
+    "pipe:pipe_ps_grep",
+    "pipe:pipe_sort_head",
+    "pipe:pipe_tail_grep",
+    "ps:ps",
+    "redirect:redirect_append",
+    "redirect:redirect_both",
+    "redirect:redirect_err",
+    "redirect:redirect_in",
+    "redirect:redirect_out",
+    "redirect:redirect_pipe",
+    "sed:sed",
+    "sort:sort",
+    "tail_end:tail_end",
+    "tail_start:tail_start",
+    "wc:wc"
+  ],
+  "shared_template_id_count": 46,
+  "val_overlap": {
+    "rows_whose_template_is_in_train": 2000,
+    "mean_best_jaccard_within_shared_template": 0.777372806211836
+  },
+  "nl2bash_dev_overlap": {
+    "rows_whose_template_is_in_train": 339,
+    "mean_best_jaccard_within_shared_template": 0.5805639699566206
+  },
+  "family_disjoint_val_rows": 0,
+  "family_disjoint_path": "data\\v2\\family_disjoint_val.jsonl",
+  "note": "family_disjoint_val.jsonl keeps validation rows whose template_id is absent from train. It is derived and does not replace data/v2/val.jsonl."
+}

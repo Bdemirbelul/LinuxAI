@@ -1,0 +1,27 @@
+{
+  "name": "family_disjoint_v1",
+  "definition": "A row is family-disjoint when its template_id does not occur in the training split.",
+  "existing_val": {
+    "path": "data/v2/val.jsonl",
+    "rows": 2000,
+    "template_ids": 46,
+    "rows_whose_template_id_is_absent_from_train": 0,
+    "conclusion": "The current v2 validation split shares all 46 template families with training. It is an in-distribution paraphrase split, not a family-disjoint split."
+  },
+  "derived_file": {
+    "path": "data/v2/family_disjoint_val.jsonl",
+    "rows": 0,
+    "note": "Empty because no validation template_id is absent from train. The original val.jsonl was not modified."
+  },
+  "development_benchmark": {
+    "path": "data/v2/nl2bash_dev.jsonl",
+    "role": "Development benchmark for generalization. Not a frozen test.",
+    "template_id_note": "Every nl2bash row uses the coarse template_id nl2bash, which also occurs in training. That overlap is a source label, not a shared synthetic frame."
+  },
+  "do_not_score": [
+    "data/test.jsonl",
+    "data/v2/nl2bash_test.jsonl",
+    "data/v2/frozen_v0.1_test.jsonl"
+  ],
+  "future_training_rule": "To train a family-disjoint model, remove entire template_id values from the training file before training and place every row of those families in a new validation file. Do not do that by editing data/v2/train.jsonl or data/v2/val.jsonl in place."
+}

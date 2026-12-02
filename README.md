@@ -1,6 +1,6 @@
 # LinuxAI
 
-LinuxAI maps an English instruction to one Linux command with an encoder-decoder Transformer trained from random initialization. The current repository is the PyTorch reference implementation and academic dataset v2. A native CUDA training engine is the next stage of the project and is not implemented in this tree.
+LinuxAI maps an English instruction to one Linux command with an encoder-decoder Transformer trained from random initialization. The repository contains the PyTorch reference implementation, academic dataset v2, and a native tiled CUDA matmul. Training still runs through PyTorch. A native training engine is not implemented.
 
 ## Research objectives
 
@@ -11,7 +11,7 @@ LinuxAI maps an English instruction to one Linux command with an encoder-decoder
 
 ## Computer architecture relevance
 
-The model is small enough to compare CPU and GPU execution of identical weights. The benchmark records latency, throughput, process working set, CUDA peak memory, and host-to-device copy time, with `torch.cuda.synchronize()` around the GPU timings. Attention scores, attention context, feed-forward products, and the tied output projection all go through `ComputeOps.matmul`. That function is the swap point for a native kernel. Today it calls PyTorch.
+The model is small enough to compare CPU and GPU execution of identical weights. The benchmark records latency, throughput, process working set, CUDA peak memory, and host-to-device copy time, with `torch.cuda.synchronize()` around the GPU timings. Attention scores, attention context, feed-forward products, and the tied output projection all go through `ComputeOps.matmul`. `NativeCudaOps` replaces that call with the tiled kernel in `native/src/matmul.cu` and is installed with `Transformer.set_ops`. The default `ComputeOps` path still calls PyTorch, which keeps the CPU and CUDA reference measurements comparable.
 
 ## What is implemented
 
@@ -21,12 +21,12 @@ The model is small enough to compare CPU and GPU execution of identical weights.
 - A byte-level BPE tokenizer trained only on the v0.1 training split. The vocabulary has 1,949 tokens.
 - Synthetic data generation for 20,000 examples, plus the dataset v2 import and validation pipeline.
 - Training, evaluation, inference, and CPU/CUDA benchmark scripts. Inference prints a command and does not run it.
-- Automated tests for the grammar, the leakage-safe split, the model, and dataset v2.
+- Automated tests for the grammar, the leakage-safe split, the model, dataset v2, and numerical agreement of the native matmul.
+- A tiled CUDA matmul for fp32, fp16, and bf16, plus native softmax, layer norm, GELU, embedding, masked cross-entropy, gradient clipping, and AdamW. `Transformer.set_ops(NativeCudaOps())` selects them. Dropout, the autograd scheduler, the data loader, and checkpoint I/O still use PyTorch. See `docs/overnight/NATIVE_BACKEND.md`.
 
 ## What is not implemented
 
-- Native CUDA C++ kernels.
-- A custom matmul, attention, or training engine outside PyTorch.
+- A training loop with no PyTorch autograd, dropout, data loader, or checkpoint code. The native path replaces the math kernels and AdamW update. `docs/overnight/NATIVE_BACKEND.md` lists what is still PyTorch.
 - Execution of generated commands. That belongs in a later isolated Linux environment.
 - Retraining on dataset v2. Sprint 2B is specified in `reports/sprint2b_training.md` and has not been run.
 
@@ -124,7 +124,10 @@ Rebuild dataset v2 without training:
 ```
 linuxai/                 PyTorch model, data generation, training, evaluation
 linuxai/data_v2/         Academic import, validation, audit, and charts
-linuxai/ops.py           ComputeOps.matmul, the native-kernel swap point
+linuxai/ops.py           ComputeOps.matmul, the PyTorch reference path
+linuxai/cuda_ops.py      NativeCudaOps, installed with Transformer.set_ops
+native/                  tiled CUDA matmul and the sm_120 device probe
+scripts/                 process-local Windows CUDA, MSVC, and CMake setup
 data/                    v0.1 JSONL splits, tokenizer, and dataset v2
 data/sources/            MIT NL2Bash data, CC-BY tldr pages, GFDL manuals
 reports/                 Audit, source licenses, Sprint 2B recommendation, charts
@@ -135,13 +138,16 @@ checkpoints/             Local weight files, not tracked in Git
 
 ## Native CUDA roadmap
 
-Development of the native engine belongs on `feature/native-cuda-engine`. The planned work is:
+Development of the native engine belongs on `feature/native-cuda-engine`.
 
-1. Replace `ComputeOps.matmul` with a CUDA kernel and keep `Transformer.set_ops` as the routing point.
-2. Show numerical agreement with the PyTorch baseline on the same inputs.
-3. Only after that agreement, consider training through the native path.
+1. `NativeCudaOps` replaces matmul, addition, scaling, casts, masked fill, GELU, softmax, layer norm, embedding, and masked cross-entropy. `Transformer.set_ops` remains the routing point. `ComputeOps` remains the PyTorch reference.
+2. `tests/test_cuda_matmul.py` and `tests/test_native_ops.py` compare those kernels with PyTorch on this GPU. TensorFloat-32 is disabled for the comparisons.
+3. `--native` trains in fp32 with native loss, native gradient clipping, and native AdamW. Dropout and autograd scheduling are still PyTorch, so this is not a fully native trainer.
+4. `native/bench/gemm_bench.cu` compared a sequential CPU GEMM, a naive CUDA GEMM, 16×16 and 32×32 tiles, and cuBLAS. The 32×32 tile was slower. The production GEMM stays 16×16.
 
-No CUDA kernel is in this repository. The tag `v0.1.0` marks the PyTorch baseline and dataset v2 before that work.
+The kernels are built for `sm_120`. `scripts/windows_build_env.cmd` builds a process-local PATH and does not modify the user or machine PATH. The nvcc host-compiler check is left enabled. Overnight status is in `docs/overnight/`.
+
+The tag `v0.1.0` marks the PyTorch baseline and dataset v2 before the native kernels.
 
 ## Current limitations
 

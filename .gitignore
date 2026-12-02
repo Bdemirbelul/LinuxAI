@@ -8,6 +8,10 @@ __pycache__/
 .eggs/
 .ipynb_checkpoints/
 
+# Native build tree. Sources under native/ stay tracked.
+build/
+docs/overnight/runner.lock
+
 # Temporary and editor files
 *.tmp
 *.swp

@@ -88,6 +88,55 @@ def test_padding_mask_blocks_pad_keys():
     assert bool(mask[0, 0, 1, 0]) is True
 
 
+def test_target_shift_starts_at_bos_and_predicts_the_next_token():
+    target = torch.tensor([[1, 5, 6, 2, 0]])
+    tgt_in = target[:, :-1]
+    tgt_out = target[:, 1:]
+    assert tgt_in[0].tolist() == [1, 5, 6, 2]
+    assert tgt_out[0].tolist() == [5, 6, 2, 0]
+
+
+def test_bos_only_logits_match_the_first_teacher_forced_position():
+    torch.manual_seed(0)
+    model = Transformer(_tiny()).eval()
+    source = torch.randint(1, 50, (2, 5))
+    target = torch.tensor([[1, 5, 6, 2, 0], [1, 7, 8, 2, 0]])
+    forced = model(source, target[:, :-1])
+    bos = model(source, target[:, :1])
+    assert torch.allclose(forced[:, 0], bos[:, 0], atol=1e-6)
+
+
+def test_length_normalization_prefers_the_longer_match_only_when_requested():
+    from linuxai.model import length_normalized
+
+    scores = torch.tensor([[-2.0, -3.0]])
+    lengths = torch.tensor([[2, 6]])
+    raw = length_normalized(scores, lengths, 0.0)
+    normalized = length_normalized(scores, lengths, 1.0)
+    assert int(raw.argmax()) == 0
+    assert int(normalized.argmax()) == 1
+
+
+def test_beam_width_one_matches_greedy():
+    torch.manual_seed(1)
+    model = Transformer(_tiny()).eval()
+    source = torch.randint(1, 50, (2, 4))
+    greedy = model.generate(source, max_len=6, bos_id=1, eos_id=2, pad_id=0)
+    beam = model.beam_search(source, beam_size=1, max_len=6, bos_id=1, eos_id=2, pad_id=0)
+    assert torch.equal(greedy, beam)
+
+
+def test_decode_skips_bos_and_stops_at_eos():
+    from linuxai.tokenizer import CommandTokenizer
+
+    class _Fake:
+        def decode(self, ids):
+            return "".join(chr(i) for i in ids)
+
+    wrapper = CommandTokenizer(_Fake(), pad_id=0, bos_id=1, eos_id=2, unk_id=3)
+    assert wrapper.decode([1, 65, 66, 2, 67, 0]) == "AB"
+
+
 def test_set_ops_replaces_kernel():
     model = Transformer(_tiny())
     ops = CountingOps()

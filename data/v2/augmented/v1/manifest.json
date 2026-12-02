@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "source": "data\\v2\\train.jsonl",
+  "output": "data\\v2\\augmented\\v1\\train.jsonl",
+  "rows": 14884,
+  "dropped_split_collisions": 729,
+  "kinds": {
+    "hash": 2712,
+    "number": 7227,
+    "paraphrase": 4945
+  },
+  "originals_modified": false
+}

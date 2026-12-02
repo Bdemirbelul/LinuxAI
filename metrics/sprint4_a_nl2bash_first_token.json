@@ -1,0 +1,11 @@
+{
+  "checkpoint": "checkpoints\\sprint4_a\\best.pt",
+  "split": "data\\v2\\nl2bash_dev.jsonl",
+  "examples": 339,
+  "teacher_forced_token_accuracy": 0.3809919070346545,
+  "teacher_forced_first_token_accuracy": 0.6932153392330384,
+  "wrong_command_names": 104,
+  "wrong_command_names_whose_first_token_is_wrong": 104,
+  "fraction_of_wrong_names_wrong_at_first_token": 1.0,
+  "executed": false
+}

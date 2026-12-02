@@ -83,6 +83,10 @@ def train_tokenizer(
     meta_path = meta_path or (DATA_DIR / "tokenizer_meta.json")
     if train_path.name != "train.jsonl":
         raise RuntimeError(f"tokenizer must be trained on train.jsonl, got {train_path}")
+    v0_tokenizer = (DATA_DIR / "tokenizer.json").resolve()
+    v0_train = (DATA_DIR / "train.jsonl").resolve()
+    if out_path.resolve() == v0_tokenizer and train_path.resolve() != v0_train:
+        raise RuntimeError("refusing to overwrite data/tokenizer.json with a tokenizer fit on another split")
     texts = list(iter_train_texts(train_path))
     model = ByteLevelBPETokenizer(add_prefix_space=False)
     model.train_from_iterator(
