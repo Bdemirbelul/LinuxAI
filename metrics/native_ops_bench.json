@@ -1,0 +1,57 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "rows": 4096,
+  "cols": 128,
+  "iters": 20,
+  "timing": "cuda events around the Python launch, so the number includes launch overhead and excludes allocation",
+  "mul": {
+    "native_ms": 0.5358096122741699,
+    "pytorch_cuda_ms": 0.24663519859313965,
+    "cpu_ms": 0.29313999984879047,
+    "max_abs_vs_pytorch": 0.0,
+    "end_to_end_ms": 0.5920127868652344,
+    "cpu_over_native": 0.5470973142952741,
+    "native_elements_per_sec": 978496816.7605878
+  },
+  "masked_softmax": {
+    "native_ms": 0.5211984157562256,
+    "pytorch_cuda_ms": 0.524132776260376,
+    "cpu_ms": 1.744066656101495,
+    "max_abs_vs_pytorch": 5.960464477539063e-08,
+    "cpu_over_native": 3.3462623894797643,
+    "native_elements_per_sec": 1005927846.5750737
+  },
+  "layernorm": {
+    "native_ms": 0.4047760009765625,
+    "pytorch_cuda_ms": 0.13482240438461304,
+    "cpu_ms": 0.8057666515621046,
+    "max_abs_vs_pytorch": 1.430511474609375e-06,
+    "cpu_over_native": 1.9906482835398147,
+    "native_elements_per_sec": 1295254656.242225
+  },
+  "reduce_sum": {
+    "native_ms": 0.3647439956665039,
+    "pytorch_cuda_ms": 0.1397088050842285,
+    "cpu_ms": 0.2920099999755621,
+    "max_abs_vs_pytorch": 7.62939453125e-05,
+    "cpu_over_native": 0.8005889156364766,
+    "native_elements_per_sec": 1437413655.1362777
+  },
+  "peak_allocated_bytes": 214435328,
+  "elementwise_bytes_per_call": 6291456,
+  "notes": [
+    "CPU timings for softmax and layer norm use PyTorch's vectorized CPU kernels, not a hand-written scalar loop.",
+    "A separate scalar CPU GEMM remains in metrics/gemm_bench.json.",
+    "Occupancy was not sampled with a profiler in this run."
+  ],
+  "large_mul": {
+    "elements": 8388608,
+    "native_ms": 0.45509920120239256,
+    "pytorch_cuda_ms": 0.47063841819763186,
+    "cpu_ms": 4.693579999729991,
+    "max_abs_vs_pytorch": 0.0,
+    "end_to_end_ms": 0.9913727760314941,
+    "cpu_over_native": 10.313311883056137,
+    "native_elements_per_sec": 18432482363.926193
+  }
+}

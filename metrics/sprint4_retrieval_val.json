@@ -1,0 +1,15 @@
+{
+  "train": "data\\v2\\train.jsonl",
+  "split": "data\\v2\\val.jsonl",
+  "train_rows": 27374,
+  "examples": 2000,
+  "mean_best_token_jaccard": 0.780990896343886,
+  "exact_match": 0.0,
+  "multi_reference_exact_match": 0.0,
+  "command_name_accuracy": 0.993,
+  "flag_set_accuracy": 0.7125,
+  "argument_sequence_accuracy": 0.028,
+  "syntax_valid": 1.0,
+  "query_commands_present_in_train": 0,
+  "executed": false
+}

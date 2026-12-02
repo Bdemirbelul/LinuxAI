@@ -1,0 +1,650 @@
+{
+  "v0_train": {
+    "path": "data/train.jsonl",
+    "sha256": "7e89d6aaf8c489de9fbcd8f6d0f360c9f3c5f20746377abd47228a82bdb98969",
+    "rows": 16000,
+    "unique_instructions": 16000,
+    "extra_instruction_occurrences": 0,
+    "unique_commands": 4000,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 0,
+    "same_tool_variations": 0,
+    "different_tool_alternatives": 0,
+    "rows_under_ambiguous_instructions": 0,
+    "invalid_rows": 0,
+    "sources": {
+      "missing": 16000
+    },
+    "command_families": {
+      "grep": 2536,
+      "find": 2244,
+      "ls": 1704,
+      "ps": 1452,
+      "du": 1104,
+      "awk": 1020,
+      "head": 960,
+      "sort": 944,
+      "sed": 896,
+      "chmod": 832,
+      "df": 708,
+      "tail": 704,
+      "wc": 640,
+      "free": 256
+    },
+    "instruction_chars_mean": 126.1615,
+    "ambiguous_samples": []
+  },
+  "v0_val": {
+    "path": "data/val.jsonl",
+    "sha256": "414d555494f7f92f9a0289472fd398d51a2909318e327cb7b5fc40c0ad2e72c4",
+    "rows": 2000,
+    "unique_instructions": 2000,
+    "extra_instruction_occurrences": 0,
+    "unique_commands": 500,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 0,
+    "same_tool_variations": 0,
+    "different_tool_alternatives": 0,
+    "rows_under_ambiguous_instructions": 0,
+    "invalid_rows": 0,
+    "sources": {
+      "missing": 2000
+    },
+    "command_families": {
+      "grep": 312,
+      "find": 280,
+      "ls": 204,
+      "ps": 184,
+      "du": 144,
+      "head": 128,
+      "awk": 128,
+      "sort": 116,
+      "sed": 116,
+      "chmod": 104,
+      "df": 88,
+      "tail": 88,
+      "wc": 76,
+      "free": 32
+    },
+    "instruction_chars_mean": 126.858,
+    "ambiguous_samples": []
+  },
+  "v0_test": {
+    "path": "data/test.jsonl",
+    "sha256": "41e1ec03f3c228fffdc193a5003feacadbccfcadbfb9d41c187b3cbeb3a2a2a1",
+    "rows": 2000,
+    "unique_instructions": 2000,
+    "extra_instruction_occurrences": 0,
+    "unique_commands": 500,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 0,
+    "same_tool_variations": 0,
+    "different_tool_alternatives": 0,
+    "rows_under_ambiguous_instructions": 0,
+    "invalid_rows": 0,
+    "sources": {
+      "missing": 2000
+    },
+    "command_families": {
+      "grep": 312,
+      "find": 292,
+      "ls": 204,
+      "ps": 188,
+      "head": 148,
+      "awk": 132,
+      "du": 128,
+      "sort": 112,
+      "sed": 108,
+      "chmod": 104,
+      "tail": 88,
+      "wc": 76,
+      "df": 76,
+      "free": 32
+    },
+    "instruction_chars_mean": 138.9935,
+    "ambiguous_samples": []
+  },
+  "v2_train": {
+    "path": "data/v2/train.jsonl",
+    "sha256": "271e804d06384244411d2b49a128313887e217d1209994dd77d4234d9c0fda19",
+    "rows": 27374,
+    "unique_instructions": 27117,
+    "extra_instruction_occurrences": 257,
+    "unique_commands": 9465,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 196,
+    "same_tool_variations": 184,
+    "different_tool_alternatives": 12,
+    "rows_under_ambiguous_instructions": 453,
+    "invalid_rows": 0,
+    "sources": {
+      "nl2bash": 4597,
+      "tldr": 425,
+      "synthetic_v0.1": 16000,
+      "synthetic_v2": 6352
+    },
+    "command_families": {
+      "find": 6625,
+      "grep": 3655,
+      "ls": 2488,
+      "ps": 2053,
+      "du": 1614,
+      "awk": 1432,
+      "head": 1421,
+      "sort": 1398,
+      "sed": 1273,
+      "df": 1059,
+      "chmod": 1058,
+      "tail": 1013,
+      "wc": 910,
+      "free": 259,
+      "echo": 175,
+      "cat": 111,
+      "mkdir": 109,
+      "split": 65,
+      "ln": 45,
+      "mv": 38
+    },
+    "instruction_chars_mean": 117.07748228245781,
+    "ambiguous_samples": [
+      {
+        "instruction": "Add group write permission to all files and directories in the current directory including hidden files and excluding \"..\"",
+        "commands": [
+          "chmod g+w $(ls -1a | grep -v '^..$')",
+          "chmod g+w .[^.]* ..?*"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Back up all *.txt files/directories in new files/directories with a .bak extension in their names under /etc directory",
+        "commands": [
+          "find /etc -name \"*.txt\" | xargs -I {} mv {} {}.bak",
+          "find /etc -print0 -name \"*.txt\" | xargs -I {} -0 mv {} {}.bak"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "change the permissions of all the directories in the current folder",
+        "commands": [
+          "chmod 751 `find ./ -type d -print`",
+          "find . -type d | xargs chmod 2775"
+        ],
+        "kind": "different_tools",
+        "copies": 2
+      },
+      {
+        "instruction": "Copy all files below the current directory whose names contain \"FooBar\" to directory foo/bar/ in user's home directory.",
+        "commands": [
+          "find -name '*FooBar*' -print0 | xargs -0 cp -t ~/foo/bar",
+          "find . | grep FooBar | xargs -I{} cp {} ~/foo/bar"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Counts all files in a current folder and subfolders.",
+        "commands": [
+          "find -type f -printf '\\n' | wc -l",
+          "find . -type f | wc -l"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Counts lines of /dir/file.txt file.",
+        "commands": [
+          "cat /dir/file.txt | wc -l",
+          "wc -l /dir/file.txt"
+        ],
+        "kind": "different_tools",
+        "copies": 2
+      },
+      {
+        "instruction": "Count the number of files in the directory trees whose pathnames match pattern '/dev/sd*[a-z]'",
+        "commands": [
+          "find /dev/sd*[a-z] -printf . | wc -c",
+          "find /dev/sd*[a-z] | wc -l"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Create an empty file with a carriage return character in its name.",
+        "commands": [
+          "echo -e \"Icon\\\\r\" | xargs touch",
+          "touch $'Icon\\r'"
+        ],
+        "kind": "different_tools",
+        "copies": 2
+      },
+      {
+        "instruction": "create directory foo",
+        "commands": [
+          "mkdir -p foo",
+          "mkdir foo"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all the .sh scripts and perl files in the current folder",
+        "commands": [
+          "find . -type f \\( -iname \"*.sh\" -or -iname \"*.pl\" \\)",
+          "find . -type f \\( -name \"*.[sS][hH]\" -o -name \"*.[pP][lL]\" \\)"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all directories in current folder",
+        "commands": [
+          "find -type d",
+          "find . -type d -print0"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all the directories in the current folder",
+        "commands": [
+          "find . -type d",
+          "find . -type d -print"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      }
+    ]
+  },
+  "v2_val": {
+    "path": "data/v2/val.jsonl",
+    "sha256": "4e86ba0e59fa13881f189f64981ae1ae741beb73db2520fc2095e68c616204b2",
+    "rows": 2000,
+    "unique_instructions": 2000,
+    "extra_instruction_occurrences": 0,
+    "unique_commands": 500,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 0,
+    "same_tool_variations": 0,
+    "different_tool_alternatives": 0,
+    "rows_under_ambiguous_instructions": 0,
+    "invalid_rows": 0,
+    "sources": {
+      "synthetic_v0.1": 2000
+    },
+    "command_families": {
+      "grep": 312,
+      "find": 280,
+      "ls": 204,
+      "ps": 184,
+      "du": 144,
+      "head": 128,
+      "awk": 128,
+      "sort": 116,
+      "sed": 116,
+      "chmod": 104,
+      "df": 88,
+      "tail": 88,
+      "wc": 76,
+      "free": 32
+    },
+    "instruction_chars_mean": 126.858,
+    "ambiguous_samples": []
+  },
+  "v2_frozen": {
+    "path": "data/v2/frozen_v0.1_test.jsonl",
+    "sha256": "41e1ec03f3c228fffdc193a5003feacadbccfcadbfb9d41c187b3cbeb3a2a2a1",
+    "rows": 2000,
+    "unique_instructions": 2000,
+    "extra_instruction_occurrences": 0,
+    "unique_commands": 500,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 0,
+    "same_tool_variations": 0,
+    "different_tool_alternatives": 0,
+    "rows_under_ambiguous_instructions": 0,
+    "invalid_rows": 0,
+    "sources": {
+      "missing": 2000
+    },
+    "command_families": {
+      "grep": 312,
+      "find": 292,
+      "ls": 204,
+      "ps": 188,
+      "head": 148,
+      "awk": 132,
+      "du": 128,
+      "sort": 112,
+      "sed": 108,
+      "chmod": 104,
+      "tail": 88,
+      "wc": 76,
+      "df": 76,
+      "free": 32
+    },
+    "instruction_chars_mean": 138.9935,
+    "ambiguous_samples": []
+  },
+  "nl2bash_dev": {
+    "path": "data/v2/nl2bash_dev.jsonl",
+    "sha256": "2d38201f36f682f018e72f13dc31b63fdc248ec0c09d3cac3f8b81e8847806b8",
+    "rows": 339,
+    "unique_instructions": 314,
+    "extra_instruction_occurrences": 25,
+    "unique_commands": 333,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 20,
+    "same_tool_variations": 16,
+    "different_tool_alternatives": 4,
+    "rows_under_ambiguous_instructions": 45,
+    "invalid_rows": 0,
+    "sources": {
+      "nl2bash": 339
+    },
+    "command_families": {
+      "find": 218,
+      "echo": 12,
+      "grep": 11,
+      "cat": 8,
+      "mkdir": 6,
+      "ls": 6,
+      "date": 5,
+      "ln": 5,
+      "mv": 5,
+      "chmod": 4,
+      "od": 4,
+      "uname": 4,
+      "cp": 4,
+      "basename": 4,
+      "yes": 3,
+      "head": 3,
+      "who": 3,
+      "join": 3,
+      "sort": 3,
+      "tail": 3
+    },
+    "instruction_chars_mean": 75.31858407079646,
+    "ambiguous_samples": [
+      {
+        "instruction": "display a long listing of all the files in the current folder which have been modified in the last 24 hours",
+        "commands": [
+          "find . -mtime -1 -ls",
+          "find . -mtime -1 | xargs ls -ld"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all the regular files in the current folder excluding those that are present in the path \"git\"",
+        "commands": [
+          "find . -path \"*.git\" -prune -o -type f -print",
+          "find . -path \"*.git*\" -prune -o -type f -print"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "find all c, cpp files in current folder",
+        "commands": [
+          "find -name \"*.cpp\" -o -name \"*.c\"",
+          "find -regex '.*\\.\\(c\\|cpp\\)'"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Find all directories named \"D\" in the current directory tree",
+        "commands": [
+          "find . -name \"D\" -type d",
+          "find ./ -type d -name 'D'"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Find all directories under current directory and set their permission to 775",
+        "commands": [
+          "find -type d exec chmod 775 {} +",
+          "find -type d | xargs chmod 775"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Find all files under /path and below writable by `group' and `other'",
+        "commands": [
+          "find /path -perm -022",
+          "find /path -perm -g+w,o+w",
+          "find /path -perm -go+w"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 3
+      },
+      {
+        "instruction": "find all the text files in the file system and search only in the disk partition of the root.",
+        "commands": [
+          "find / -mount -name \"*.txt\"",
+          "find / -xdev -name \"*.txt\""
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Find files/directories writable by group and others under the /path directory",
+        "commands": [
+          "find /path -perm -022",
+          "find /path -perm -g+w,o+w",
+          "find /path -perm -go+w"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 3
+      },
+      {
+        "instruction": "Make 3 directories named \"~/Labs/lab4a/folder\" followed by the number 1, 2, or 3",
+        "commands": [
+          "mkdir ~/Labs/lab4a/folder{1,2,3}",
+          "mkdir ~/Labs/lab4a/folder{1..3}"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Make a directory in the current working directory with a random 32 alphanumeric character name",
+        "commands": [
+          "cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1 | xargs mkdir",
+          "mkdir $(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)"
+        ],
+        "kind": "different_tools",
+        "copies": 2
+      },
+      {
+        "instruction": "Move all files and directories in the current directory to \"/foo\"",
+        "commands": [
+          "mv * /foo",
+          "mv `ls` /foo"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Print the base name of the current working directory",
+        "commands": [
+          "basename \"`pwd`\"",
+          "basename $(pwd)",
+          "basename `pwd`",
+          "echo \"$(basename $(pwd))\"",
+          "pwd | xargs basename"
+        ],
+        "kind": "different_tools",
+        "copies": 5
+      }
+    ]
+  },
+  "nl2bash_test": {
+    "path": "data/v2/nl2bash_test.jsonl",
+    "sha256": "01fa55931cc9175fa3bfa3e973dfc2b0667d00cf2a26926efec6d4e3ae89a059",
+    "rows": 319,
+    "unique_instructions": 299,
+    "extra_instruction_occurrences": 20,
+    "unique_commands": 316,
+    "exact_duplicate_pairs": 0,
+    "instructions_with_multiple_commands": 19,
+    "same_tool_variations": 19,
+    "different_tool_alternatives": 0,
+    "rows_under_ambiguous_instructions": 39,
+    "invalid_rows": 0,
+    "sources": {
+      "nl2bash": 319
+    },
+    "command_families": {
+      "find": 228,
+      "echo": 15,
+      "cat": 11,
+      "ln": 9,
+      "grep": 6,
+      "mkdir": 5,
+      "date": 4,
+      "comm": 4,
+      "split": 4,
+      "mv": 3,
+      "sort": 3,
+      "chmod": 3,
+      "wc": 2,
+      "seq": 2,
+      "od": 2,
+      "ls": 2,
+      "df": 2,
+      "nl": 1,
+      "paste": 1,
+      "cp": 1
+    },
+    "instruction_chars_mean": 77.29153605015674,
+    "ambiguous_samples": [
+      {
+        "instruction": "Calculate md5 sum of empty string",
+        "commands": [
+          "echo -n \"\" | md5sum",
+          "echo -n | md5sum"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Counts lines in each *.php file.",
+        "commands": [
+          "wc -l $(find . -name \"*.php\")",
+          "wc -l `find . -name \"*.php\"`"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all the .sh scripts in the folder /usr",
+        "commands": [
+          "find /usr -name '*.sh'",
+          "find /usr -name \\*.sh"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all the directories in the current folder which start with processor followed by digit and ends with .1 or .2",
+        "commands": [
+          "find . -type d -regextype posix-egrep -regex '\\./processor[0-9]*/10\\.(1|2)'",
+          "find . -type d -regextype posix-egrep -regex '\\./processor[[:digit:]]*/10\\.(1|2)'"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Display all files in a folder",
+        "commands": [
+          "find /usr/X11/man/man5 -print",
+          "find man5 -print"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "display all file in the home folder except \".c\" files",
+        "commands": [
+          "find $HOME -not -iname \"*.c\" -print",
+          "find $HOME \\! -iname \"*.c\" print"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "find all *.java files/directories under current directory",
+        "commands": [
+          "find . -name \"*.java\"",
+          "find . -name \\*.java"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Find all *.txt files under the current directory whose names are not \"File.txt\"",
+        "commands": [
+          "find . -maxdepth 1 -type f -name '*.txt' -not -name File.txt",
+          "find . -maxdepth 1 -type f -regex '.*\\.txt' -not -name File.txt"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "find all the files that are modified in the last 1 day",
+        "commands": [
+          "find -mtime +0 -mtime -1",
+          "find -mtime -1"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Find all regular files in the current directory tree and count them",
+        "commands": [
+          "find -type f -printf '.' | wc -c",
+          "find -type f | wc -l"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "find all the text files in the current folder",
+        "commands": [
+          "find . -type f -name '*.txt' -print",
+          "find . \u2014 name \"*.txt\" \u2014 print"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      },
+      {
+        "instruction": "Numerically sort file \"file.dat\" by the second word of each line and output from greatest value to least value",
+        "commands": [
+          "sort -nk 2,2 file.dat | tac",
+          "sort -nrk 2,2 file.dat"
+        ],
+        "kind": "same_tool_different_arguments",
+        "copies": 2
+      }
+    ]
+  },
+  "leakage": {
+    "v2_train_val_instructions": 0,
+    "v2_train_frozen_instructions": 0,
+    "v2_train_nl2bash_test_instructions": 0,
+    "v2_train_val_commands": 0,
+    "v0_train_test_instructions": 0,
+    "v0_train_test_commands": 0
+  },
+  "exact_match_effect": {
+    "v2_train_rows": 27374,
+    "rows_whose_instruction_has_another_command": 453,
+    "fraction": 0.016548549718711187,
+    "decision": "kept",
+    "reason": "Same-tool rows are argument or flag variations. Different-tool rows are alternative commands for one instruction. Single-reference exact match cannot score both as correct. The rows stay in the file; multi-reference scoring is the metric that counts any of the recorded commands."
+  }
+}

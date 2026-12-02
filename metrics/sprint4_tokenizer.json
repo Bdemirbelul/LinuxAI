@@ -1,0 +1,137 @@
+{
+  "selected": "v2-4096",
+  "candidates": [
+    {
+      "name": "v0.1",
+      "vocab_size": 1949,
+      "train": {
+        "texts": 54748,
+        "mean_content_tokens": 23.35440564038869,
+        "max_content_tokens": 114,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      },
+      "val": {
+        "texts": 4000,
+        "mean_content_tokens": 23.45,
+        "max_content_tokens": 69,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      }
+    },
+    {
+      "name": "v2-2048",
+      "meta": {
+        "trained_on": "train.jsonl",
+        "trained_on_sha256": "271e804d06384244411d2b49a128313887e217d1209994dd77d4234d9c0fda19",
+        "num_texts": 54748,
+        "vocab_size": 2048,
+        "requested_vocab_size": 2048,
+        "min_frequency": 2,
+        "special_tokens": {
+          "<pad>": 0,
+          "<bos>": 1,
+          "<eos>": 2,
+          "<unk>": 3
+        },
+        "longest_content_tokens": 103,
+        "texts_exceeding_max_len": 0,
+        "max_len": 128,
+        "pretrained_merges": false
+      },
+      "train": {
+        "texts": 54748,
+        "mean_content_tokens": 22.0915832541828,
+        "max_content_tokens": 103,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      },
+      "val": {
+        "texts": 4000,
+        "mean_content_tokens": 23.484,
+        "max_content_tokens": 69,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      }
+    },
+    {
+      "name": "v2-4096",
+      "meta": {
+        "trained_on": "train.jsonl",
+        "trained_on_sha256": "271e804d06384244411d2b49a128313887e217d1209994dd77d4234d9c0fda19",
+        "num_texts": 54748,
+        "vocab_size": 4096,
+        "requested_vocab_size": 4096,
+        "min_frequency": 2,
+        "special_tokens": {
+          "<pad>": 0,
+          "<bos>": 1,
+          "<eos>": 2,
+          "<unk>": 3
+        },
+        "longest_content_tokens": 74,
+        "texts_exceeding_max_len": 0,
+        "max_len": 128,
+        "pretrained_merges": false
+      },
+      "train": {
+        "texts": 54748,
+        "mean_content_tokens": 21.726126981807553,
+        "max_content_tokens": 74,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      },
+      "val": {
+        "texts": 4000,
+        "mean_content_tokens": 23.448,
+        "max_content_tokens": 68,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      }
+    },
+    {
+      "name": "v2-8192",
+      "meta": {
+        "trained_on": "train.jsonl",
+        "trained_on_sha256": "271e804d06384244411d2b49a128313887e217d1209994dd77d4234d9c0fda19",
+        "num_texts": 54748,
+        "vocab_size": 7008,
+        "requested_vocab_size": 8192,
+        "min_frequency": 2,
+        "special_tokens": {
+          "<pad>": 0,
+          "<bos>": 1,
+          "<eos>": 2,
+          "<unk>": 3
+        },
+        "longest_content_tokens": 74,
+        "texts_exceeding_max_len": 0,
+        "max_len": 128,
+        "pretrained_merges": false
+      },
+      "train": {
+        "texts": 54748,
+        "mean_content_tokens": 21.576221962446116,
+        "max_content_tokens": 74,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      },
+      "val": {
+        "texts": 4000,
+        "mean_content_tokens": 23.448,
+        "max_content_tokens": 68,
+        "unk_tokens": 0,
+        "texts_over_max_len": 0,
+        "roundtrip_failures_seen": 0
+      }
+    }
+  ],
+  "selection_note": "Validation mean length ties 4096 and 7008 at 23.448 tokens. The smaller vocabulary is selected. 8192 was requested and the frequency floor produced 7008 tokens."
+}

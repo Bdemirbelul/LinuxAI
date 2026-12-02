@@ -1,0 +1,55 @@
+{
+  "checkpoint": "checkpoints\\sprint5_b\\best.pt",
+  "split": "data\\v2\\nl2bash_dev.jsonl",
+  "examples": 339,
+  "beam": 1,
+  "length_penalty": 0.0,
+  "teacher_forced_loss": 2.9962711672635463,
+  "teacher_forced_perplexity": 20.010780334472656,
+  "teacher_forced_token_accuracy": 0.43619008092965345,
+  "free_running_exact_match": 0.0029498525073746312,
+  "multi_reference_exact_match": 0.0029498525073746312,
+  "command_name_accuracy": 0.7286135693215339,
+  "flag_set_accuracy": 0.10619469026548672,
+  "argument_sequence_accuracy": 0.02359882005899705,
+  "generation_token_accuracy": 0.1767857142857143,
+  "syntax_valid": 0.2536873156342183,
+  "adjacent_repeat_rate": 0.1415929203539823,
+  "teacher_forced_seconds": 1.8628467000089586,
+  "generate_seconds": 23.11933959997259,
+  "samples": {
+    "correct": [
+      {
+        "instruction": "Find all *.txt files/directories in entire file system",
+        "target": "find / -name \"*.txt\"",
+        "prediction": "find / -name \"*.txt\"",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      }
+    ],
+    "incorrect": [
+      {
+        "instruction": "Add executable permission to \"pretty-print\"",
+        "target": "chmod +x pretty-print",
+        "prediction": "chmod 600 | head -n +100--9-07.txt",
+        "syntax_valid": false,
+        "syntax_reason": "missing chmod path"
+      },
+      {
+        "instruction": "Add executable permission to \"rr.sh\"",
+        "target": "chmod +x rr.sh",
+        "prediction": "chmod 600 | xargs md-out/script.sh",
+        "syntax_valid": false,
+        "syntax_reason": "missing chmod path"
+      },
+      {
+        "instruction": "add read,write permissions to all the files in the current folder which have the permission 600",
+        "target": "find . -perm 600 -print | xargs chmod 666",
+        "prediction": "find . -perm -u+w,g+w,o+r",
+        "syntax_valid": false,
+        "syntax_reason": "bad value for -perm"
+      }
+    ]
+  },
+  "executed": false
+}

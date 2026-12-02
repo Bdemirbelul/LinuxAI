@@ -1,0 +1,5 @@
+Nsight Compute 2025.1.0 was invoked on native_train_step.exe for embedding_forward_kernel.
+
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0.
+
+No occupancy, warp, or bandwidth counter was collected. cudaOccupancyMaxActiveBlocksPerMultiprocessor in gemm_bench.exe is an estimate from the launch configuration, not a profiled occupancy.

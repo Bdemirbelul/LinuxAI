@@ -1,0 +1,69 @@
+{
+  "checkpoint": "checkpoints\\sprint4_a\\best.pt",
+  "split": "data\\v2\\val.jsonl",
+  "examples": 2000,
+  "beam": 2,
+  "length_penalty": 0.0,
+  "teacher_forced_loss": 0.512946663894898,
+  "teacher_forced_perplexity": 1.6702054738998413,
+  "teacher_forced_token_accuracy": 0.8813084112149533,
+  "free_running_exact_match": 0.221,
+  "multi_reference_exact_match": 0.221,
+  "command_name_accuracy": 1.0,
+  "flag_set_accuracy": 0.8335,
+  "argument_sequence_accuracy": 0.2435,
+  "generation_token_accuracy": 0.7319371727748691,
+  "syntax_valid": 0.99,
+  "adjacent_repeat_rate": 0.031,
+  "teacher_forced_seconds": 26.438793399953283,
+  "generate_seconds": 235.68486599996686,
+  "samples": {
+    "correct": [
+      {
+        "instruction": "I want to calculate disk usage under ./logs as a total in kibibytes.",
+        "target": "du -k -s ./logs",
+        "prediction": "du -k -s ./logs",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      },
+      {
+        "instruction": "Write a command to calculate disk usage under ./logs as a total in kibibytes.",
+        "target": "du -k -s ./logs",
+        "prediction": "du -k -s ./logs",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      },
+      {
+        "instruction": "Help me measure how much space ./logs uses as a total in kibibytes.",
+        "target": "du -k -s ./logs",
+        "prediction": "du -k -s ./logs",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      }
+    ],
+    "incorrect": [
+      {
+        "instruction": "Can you show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt?",
+        "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+        "prediction": "df -h -i /var/log >> /tmp/linuxai-out/append-17aa9fad.txt",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      },
+      {
+        "instruction": "Please show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt.",
+        "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+        "prediction": "df -h -i /var/log >> /tmp/linuxai-out/append-17aa9fad.txt",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      },
+      {
+        "instruction": "I want to show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt.",
+        "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+        "prediction": "df -h -i /var/log >> /tmp/linuxai-out/append-17bb45cd9.txt",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      }
+    ]
+  },
+  "executed": false
+}

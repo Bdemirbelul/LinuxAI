@@ -1,0 +1,55 @@
+{
+  "checkpoint": "checkpoints\\sprint4_a\\best.pt",
+  "split": "data\\v2\\nl2bash_dev.jsonl",
+  "examples": 339,
+  "beam": 1,
+  "length_penalty": 0.0,
+  "teacher_forced_loss": 3.277545825256107,
+  "teacher_forced_perplexity": 26.51063346862793,
+  "teacher_forced_token_accuracy": 0.3809919070346545,
+  "free_running_exact_match": 0.0029498525073746312,
+  "multi_reference_exact_match": 0.0029498525073746312,
+  "command_name_accuracy": 0.6932153392330384,
+  "flag_set_accuracy": 0.10619469026548672,
+  "argument_sequence_accuracy": 0.0058997050147492625,
+  "generation_token_accuracy": 0.1611607142857143,
+  "syntax_valid": 0.5162241887905604,
+  "adjacent_repeat_rate": 0.0471976401179941,
+  "teacher_forced_seconds": 8.817165300017223,
+  "generate_seconds": 108.69063510000706,
+  "samples": {
+    "correct": [
+      {
+        "instruction": "Find all *.txt files/directories in entire file system",
+        "target": "find / -name \"*.txt\"",
+        "prediction": "find / -name \"*.txt\"",
+        "syntax_valid": true,
+        "syntax_reason": "ok"
+      }
+    ],
+    "incorrect": [
+      {
+        "instruction": "Add executable permission to \"pretty-print\"",
+        "target": "chmod +x pretty-print",
+        "prediction": "cat /home/bob/docs/report.txt /home/bob/docs/report.txt",
+        "syntax_valid": false,
+        "syntax_reason": "tool not allowed: cat"
+      },
+      {
+        "instruction": "Add executable permission to \"rr.sh\"",
+        "target": "chmod +x rr.sh",
+        "prediction": "mv /home/bob/docs/report.txt",
+        "syntax_valid": false,
+        "syntax_reason": "tool not allowed: mv"
+      },
+      {
+        "instruction": "add read,write permissions to all the files in the current folder which have the permission 600",
+        "target": "find . -perm 600 -print | xargs chmod 666",
+        "prediction": "find . -type f -iname \"*.php\" -print0 | xargs -0 grep \"c",
+        "syntax_valid": false,
+        "syntax_reason": "quoting: No closing quotation"
+      }
+    ]
+  },
+  "executed": false
+}

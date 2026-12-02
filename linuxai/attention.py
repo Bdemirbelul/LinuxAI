@@ -36,7 +36,7 @@ class MultiHeadAttention(nn.Module):
         self.k_proj = ModularLinear(d_model, d_model, ops=self.ops)
         self.v_proj = ModularLinear(d_model, d_model, ops=self.ops)
         self.out_proj = ModularLinear(d_model, d_model, ops=self.ops)
-        self.dropout = nn.Dropout(dropout)
+        self.dropout_p = dropout
 
     def _split_heads(self, x: torch.Tensor) -> torch.Tensor:
         batch, time, _ = x.shape
@@ -44,7 +44,8 @@ class MultiHeadAttention(nn.Module):
         return x.transpose(1, 2)
 
     def attention_scores(self, query: torch.Tensor, key: torch.Tensor) -> torch.Tensor:
-        return self.ops.matmul(query, key.transpose(-2, -1)).float() * self.scale
+        scores = self.ops.cast(self.ops.matmul(query, key.transpose(-2, -1)), torch.float32)
+        return self.ops.mul_scalar(scores, self.scale)
 
     def forward(
         self,
@@ -58,9 +59,11 @@ class MultiHeadAttention(nn.Module):
         v = self._split_heads(self.v_proj(value))
         scores = self.attention_scores(q, k)
         if allow_mask is not None:
-            scores = scores.masked_fill(~allow_mask, -1.0e9)
-        attn = torch.softmax(scores, dim=-1).to(dtype=v.dtype)
-        attn = self.dropout(attn)
+            attn = self.ops.masked_softmax(scores, allow_mask, dim=-1)
+        else:
+            attn = self.ops.softmax(scores, dim=-1)
+        attn = self.ops.cast(attn, v.dtype)
+        attn = self.ops.dropout(attn, self.dropout_p, self.training)
         mixed = self.ops.matmul(attn, v)
         mixed = mixed.transpose(1, 2).contiguous().view(query.size(0), query.size(1), self.d_model)
         return self.out_proj(mixed)
@@ -72,39 +75,41 @@ class FeedForward(nn.Module):
         self.ops = ops if ops is not None else ComputeOps()
         self.fc1 = ModularLinear(d_model, d_ff, ops=self.ops)
         self.fc2 = ModularLinear(d_ff, d_model, ops=self.ops)
-        self.dropout = nn.Dropout(dropout)
+        self.dropout_p = dropout
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.fc2(self.dropout(torch.nn.functional.gelu(self.fc1(x))))
+        return self.fc2(self.ops.dropout(self.ops.gelu(self.fc1(x)), self.dropout_p, self.training))
 
 
 class EncoderLayer(nn.Module):
     def __init__(self, d_model: int, n_heads: int, d_ff: int, dropout: float, ops: ComputeOps) -> None:
         super().__init__()
+        self.ops = ops
         self.self_attn = MultiHeadAttention(d_model, n_heads, dropout, ops)
         self.ff = FeedForward(d_model, d_ff, dropout, ops)
         self.norm1 = nn.LayerNorm(d_model)
         self.norm2 = nn.LayerNorm(d_model)
-        self.dropout = nn.Dropout(dropout)
+        self.dropout_p = dropout
 
     def forward(self, x: torch.Tensor, allow_mask: torch.Tensor) -> torch.Tensor:
-        h = self.norm1(x)
-        x = x + self.dropout(self.self_attn(h, h, h, allow_mask))
-        h = self.norm2(x)
-        x = x + self.dropout(self.ff(h))
+        h = self.ops.layer_norm(x, self.norm1.weight, self.norm1.bias, self.norm1.eps)
+        x = self.ops.add(x, self.ops.dropout(self.self_attn(h, h, h, allow_mask), self.dropout_p, self.training))
+        h = self.ops.layer_norm(x, self.norm2.weight, self.norm2.bias, self.norm2.eps)
+        x = self.ops.add(x, self.ops.dropout(self.ff(h), self.dropout_p, self.training))
         return x
 
 
 class DecoderLayer(nn.Module):
     def __init__(self, d_model: int, n_heads: int, d_ff: int, dropout: float, ops: ComputeOps) -> None:
         super().__init__()
+        self.ops = ops
         self.self_attn = MultiHeadAttention(d_model, n_heads, dropout, ops)
         self.cross_attn = MultiHeadAttention(d_model, n_heads, dropout, ops)
         self.ff = FeedForward(d_model, d_ff, dropout, ops)
         self.norm1 = nn.LayerNorm(d_model)
         self.norm2 = nn.LayerNorm(d_model)
         self.norm3 = nn.LayerNorm(d_model)
-        self.dropout = nn.Dropout(dropout)
+        self.dropout_p = dropout
 
     def forward(
         self,
@@ -113,10 +118,10 @@ class DecoderLayer(nn.Module):
         self_mask: torch.Tensor,
         cross_mask: torch.Tensor,
     ) -> torch.Tensor:
-        h = self.norm1(x)
-        x = x + self.dropout(self.self_attn(h, h, h, self_mask))
-        h = self.norm2(x)
-        x = x + self.dropout(self.cross_attn(h, memory, memory, cross_mask))
-        h = self.norm3(x)
-        x = x + self.dropout(self.ff(h))
+        h = self.ops.layer_norm(x, self.norm1.weight, self.norm1.bias, self.norm1.eps)
+        x = self.ops.add(x, self.ops.dropout(self.self_attn(h, h, h, self_mask), self.dropout_p, self.training))
+        h = self.ops.layer_norm(x, self.norm2.weight, self.norm2.bias, self.norm2.eps)
+        x = self.ops.add(x, self.ops.dropout(self.cross_attn(h, memory, memory, cross_mask), self.dropout_p, self.training))
+        h = self.ops.layer_norm(x, self.norm3.weight, self.norm3.bias, self.norm3.eps)
+        x = self.ops.add(x, self.ops.dropout(self.ff(h), self.dropout_p, self.training))
         return x

@@ -1,0 +1,71 @@
+{
+  "rows": 64,
+  "manual_vs_module_max_abs": 0.0,
+  "bos_decode_vs_teacher_forced_position0_max_abs": 0.0,
+  "teacher_forced_token_accuracy": 0.5408496732026143,
+  "first_content_token_accuracy_manual": 0.375,
+  "first_content_token_accuracy_module": 0.375,
+  "first_content_token_accuracy_from_bos_only": 0.375,
+  "greedy_exact_match": 0.0,
+  "greedy_command_name_accuracy": 0.375,
+  "greedy_empty": 0,
+  "greedy_adjacent_repeat": 0.5625,
+  "greedy_contains_eos": 1.0,
+  "gold_prefix_next_token": [
+    {
+      "gold_prefix_tokens": 1,
+      "next_token_accuracy": 0.375,
+      "count": 64
+    },
+    {
+      "gold_prefix_tokens": 2,
+      "next_token_accuracy": 0.9375,
+      "count": 64
+    },
+    {
+      "gold_prefix_tokens": 4,
+      "next_token_accuracy": 0.40625,
+      "count": 64
+    }
+  ],
+  "samples": [
+    {
+      "instruction": "Can you show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt?",
+      "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+      "prediction": "find /home/log -type d -name '*.log | grep -n /tmp/linuxai-out/pipe-b.txt"
+    },
+    {
+      "instruction": "Please show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt.",
+      "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+      "prediction": "find /home/log -type d -name '*.log | grep -n /tmp/linuxai-out/out--.txt"
+    },
+    {
+      "instruction": "I want to show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt.",
+      "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+      "prediction": "find /home/log -type d -name '*.log | grep -n /tmp/linuxai-out/pipe-.txt"
+    },
+    {
+      "instruction": "Write a command to show filesystem disk space for the filesystem that holds /var/log in human-readable form with inode information and append standard output to /tmp/linuxai-out/append-cd043537.txt.",
+      "target": "df -h -i /var/log >> /tmp/linuxai-out/append-cd043537.txt",
+      "prediction": "find /home/log -type d -name '*.log | grep -n /tmp/linuxai-out/out/pipe-.txt"
+    }
+  ],
+  "prediction_name_counts": [
+    [
+      "grep",
+      36
+    ],
+    [
+      "find",
+      11
+    ],
+    [
+      "ls",
+      9
+    ],
+    [
+      "chmod",
+      8
+    ]
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "instruction": "Can you list /mnt/data as a long listing sorted by modification time?",
+      "command": "ls -l -t /mnt/data"
+    },
+    {
+      "instruction": "Show me how to update run.sh so its permission bits are a-w.",
+      "command": "chmod a-w run.sh"
+    },
+    {
+      "instruction": "I want to sort the file ./README.md ignoring case.",
+      "command": "sort -f ./README.md"
+    },
+    {
+      "instruction": "list /srv/data/incoming as a long human-readable listing",
+      "command": "ls -l -h /srv/data/incoming"
+    }
+  ],
+  "initial_loss": 7.605900764465332,
+  "final_loss": 0.06322935968637466,
+  "minimum_loss": 0.06322935968637466,
+  "final_exact_match": 1.0,
+  "final_token_accuracy": 1.0,
+  "steps": 90,
+  "grad_norm_last": 0.1789519190788269,
+  "grads_finite": true,
+  "checkpoint_replay_max_abs": 0.00022628414444625378,
+  "checkpoint_replay_parameter": "decoder_layers.0.self_attn.k_proj.bias",
+  "checkpoint_replay_note": "Five native steps replayed from the step-20 checkpoint. A non-zero gap comes from atomic float reductions in embedding and loss kernels, measured on this run.",
+  "parameter_grad_square_sum": 0.03202379122376442,
+  "allocator": {
+    "live_bytes": 10675712,
+    "reserved_bytes": 65673728,
+    "alloc_calls": 120181,
+    "free_calls": 119375,
+    "errors": 0
+  },
+  "history": [
+    {
+      "step": 1,
+      "loss": 7.605900764465332,
+      "token_accuracy": 0.0,
+      "exact_match": 0.0,
+      "grad_norm": 2.026930093765259,
+      "finite": true
+    },
+    {
+      "step": 10,
+      "loss": 2.9972105026245117,
+      "token_accuracy": 0.13157894736842105,
+      "exact_match": 0.0,
+      "grad_norm": 0.41618651151657104,
+      "finite": true
+    },
+    {
+      "step": 20,
+      "loss": 2.3383162021636963,
+      "token_accuracy": 0.23684210526315788,
+      "exact_match": 0.0,
+      "grad_norm": 0.35204896330833435,
+      "finite": true
+    },
+    {
+      "step": 30,
+      "loss": 1.7842830419540405,
+      "token_accuracy": 0.34210526315789475,
+      "exact_match": 0.0,
+      "grad_norm": 0.4537197947502136,
+      "finite": true
+    },
+    {
+      "step": 40,
+      "loss": 1.3950536251068115,
+      "token_accuracy": 0.39473684210526316,
+      "exact_match": 0.0,
+      "grad_norm": 0.5319297909736633,
+      "finite": true
+    },
+    {
+      "step": 50,
+      "loss": 1.1018978357315063,
+      "token_accuracy": 0.6052631578947368,
+      "exact_match": 0.0,
+      "grad_norm": 0.4551287591457367,
+      "finite": true
+    },
+    {
+      "step": 60,
+      "loss": 0.7466769814491272,
+      "token_accuracy": 0.7105263157894737,
+      "exact_match": 0.0,
+      "grad_norm": 0.7045614719390869,
+      "finite": true
+    },
+    {
+      "step": 70,
+      "loss": 0.4870952367782593,
+      "token_accuracy": 0.8157894736842105,
+      "exact_match": 0.0,
+      "grad_norm": 0.49369245767593384,
+      "finite": true
+    },
+    {
+      "step": 80,
+      "loss": 0.27859535813331604,
+      "token_accuracy": 0.8947368421052632,
+      "exact_match": 0.5,
+      "grad_norm": 1.3320286273956299,
+      "finite": true
+    },
+    {
+      "step": 90,
+      "loss": 0.06322935968637466,
+      "token_accuracy": 1.0,
+      "exact_match": 1.0,
+      "grad_norm": 0.1789519190788269,
+      "finite": true
+    }
+  ]
+}

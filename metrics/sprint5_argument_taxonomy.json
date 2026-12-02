@@ -1,0 +1,46 @@
+{
+  "checkpoint": "checkpoints\\sprint4_a\\best.pt",
+  "split": "data\\v2\\val.jsonl",
+  "rows": 2000,
+  "exact": 439,
+  "failures": 1561,
+  "failure_rate": 0.7805,
+  "primary": {
+    "incorrect_filenames": 357,
+    "repeated_tokens": 35,
+    "incorrect_flags": 209,
+    "incorrect_numeric_values": 405,
+    "missing_arguments": 195,
+    "incorrect_shell_operators": 121,
+    "incorrect_paths": 184,
+    "missing_flags": 52,
+    "extra_arguments": 3
+  },
+  "multi_label": {
+    "incorrect_filenames": 465,
+    "missing_arguments": 1507,
+    "extra_arguments": 1495,
+    "repeated_tokens": 35,
+    "incorrect_numeric_values": 827,
+    "incorrect_flags": 243,
+    "missing_flags": 240,
+    "incorrect_shell_operators": 123,
+    "incorrect_paths": 325
+  },
+  "copy_on_failures": {
+    "input_specific_tokens_copied": 729,
+    "input_specific_tokens_missed": 1068,
+    "copied_rate": 0.4056761268781302,
+    "hits_by_kind": {
+      "path": 539,
+      "filename": 72,
+      "number": 118
+    },
+    "misses_by_kind": {
+      "path": 418,
+      "filename": 85,
+      "number": 565
+    }
+  },
+  "executed": false
+}
